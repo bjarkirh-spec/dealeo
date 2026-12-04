@@ -80,7 +80,7 @@ const t = {
     barsNote: "Tú controlas lo que aparece aquí. Nosotros nos aseguramos de que llegue a quien le interesa.",
     ctaH2: "Deja de pagar precio completo.",
     ctaSub: "El happy hour empezó hace 20 minutos.",
-    ctaBtn1: "Descargar gratis en Android",
+    ctaBtn1: "Descargar en el App Store",
     ctaBtn2: "Abrir en el navegador →",
     ctaNote: "Gratis siempre · Sin cuenta · Funciona ahora mismo",
     footerCopy: "© 2025 Dealeo · Alicante & Benidorm",
@@ -164,7 +164,7 @@ const t = {
     barsNote: "You control what's on here. We just make sure the right people see it.",
     ctaH2: "Stop paying full price.",
     ctaSub: "The happy hour started 20 minutes ago.",
-    ctaBtn1: "Download free on Android",
+    ctaBtn1: "Download on the App Store",
     ctaBtn2: "Open in browser →",
     ctaNote: "Free forever · No account needed · Works right now",
     footerCopy: "© 2025 Dealeo · Alicante & Benidorm",
@@ -421,7 +421,7 @@ img{max-width:100%}
               {other.toUpperCase()}
             </button>
             <Link href="/deals" className="lp-btn lp-btn-outline">{c.navExplore}</Link>
-            <a href="https://play.google.com/store/apps/details?id=es.dealeo.app" className="lp-btn lp-btn-orange">{c.navDownload}</a>
+            <a href="https://apps.apple.com/us/app/dealeo-bar-drink-deals/id6830784695" className="lp-btn lp-btn-orange">{c.navDownload}</a>
           </div>
         </div>
       </nav>
@@ -440,7 +440,7 @@ img{max-width:100%}
               </h1>
               <p className="lp-hero-sub" dangerouslySetInnerHTML={{ __html: c.heroSub }} />
               <div className="lp-hero-actions">
-                <a href="https://play.google.com/store/apps/details?id=es.dealeo.app" className="lp-btn lp-btn-orange lp-btn-lg">{c.heroCta1}</a>
+                <a href="https://apps.apple.com/us/app/dealeo-bar-drink-deals/id6830784695" className="lp-btn lp-btn-orange lp-btn-lg">{c.heroCta1}</a>
                 <Link href="/deals" className="lp-btn lp-btn-outline lp-btn-lg">{c.heroCta2}</Link>
               </div>
               <div className="lp-hero-trust">
@@ -804,7 +804,7 @@ img{max-width:100%}
           <h2 className="lp-h2" style={{fontSize:'clamp(2.4rem,6vw,4.5rem)',maxWidth:'14ch',margin:'0 auto 12px'}}>{c.ctaH2}</h2>
           <p className="lp-cta-sub">{c.ctaSub}</p>
           <div className="lp-cta-btns">
-            <a href="https://play.google.com/store/apps/details?id=es.dealeo.app" className="lp-btn lp-btn-orange lp-btn-lg">{c.ctaBtn1}</a>
+            <a href="https://apps.apple.com/us/app/dealeo-bar-drink-deals/id6830784695" className="lp-btn lp-btn-orange lp-btn-lg">{c.ctaBtn1}</a>
             <Link href="/deals" className="lp-btn lp-btn-outline lp-btn-lg">{c.ctaBtn2}</Link>
           </div>
           <p className="lp-cta-note">{c.ctaNote}</p>

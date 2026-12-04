@@ -87,9 +87,9 @@ export default function RootLayout({
                 "description": "Find the best happy hour deals, 2-for-1 drinks and live flash offers at bars and restaurants in Alicante and Benidorm. Free to use.",
                 "url": "https://www.dealeo.es",
                 "applicationCategory": "FoodApplication",
-                "operatingSystem": "Android, iOS",
+                "operatingSystem": "iOS",
                 "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-                "installUrl": "https://play.google.com/store/apps/details?id=es.dealeo.app",
+                "installUrl": "https://apps.apple.com/us/app/dealeo-bar-drink-deals/id6830784695",
                 "screenshot": "https://www.dealeo.es/icon-512.png",
                 "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5", "ratingCount": "1" }
               },
@@ -118,7 +118,7 @@ export default function RootLayout({
                   { "@type": "City", "name": "Benidorm" }
                 ],
                 "sameAs": [
-                  "https://play.google.com/store/apps/details?id=es.dealeo.app"
+                  "https://apps.apple.com/us/app/dealeo-bar-drink-deals/id6830784695"
                 ]
               },
               {

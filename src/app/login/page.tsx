@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "@/context/LanguageContext";
+import { Language } from "@/lib/types";
 import { signIn, signUp } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { lang } = useLang();
+  const { lang, setLang } = useLang();
   const nextUrl = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("next") ?? "/profile" : "/profile";
   const [mode, setMode] = useState<"login" | "signup" | "reset">("login");
   const [email, setEmail] = useState("");
@@ -136,8 +137,19 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
       {/* Header */}
-      <div className="bg-white border-b border-gray-100 px-4 py-4 flex items-center gap-3">
+      <div className="bg-white border-b border-gray-100 px-4 py-4 flex items-center justify-between">
         <button onClick={() => router.back()} aria-label="Go back" className="text-gray-500 hover:text-gray-700 text-2xl p-2 -m-2">←</button>
+        <div className="flex gap-1">
+          {(["en", "es", "it"] as Language[]).map((l) => (
+            <button
+              key={l}
+              onClick={() => setLang(l)}
+              className={`px-2.5 py-1 rounded-lg text-xs font-semibold uppercase transition-colors ${lang === l ? "bg-orange-500 text-white" : "text-gray-400 hover:text-gray-600"}`}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="flex-1 flex flex-col justify-center px-6 py-8 max-w-md mx-auto w-full">
