@@ -121,6 +121,8 @@ export default function ProfilePage() {
   const [pwResetSent, setPwResetSent] = useState(false);
   const [showAllRedemptions, setShowAllRedemptions] = useState(false);
   const [following, setFollowing] = useState<DbRestaurant[]>([]);
+  const [deleteConfirm, setDeleteConfirm] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data }) => {
@@ -162,6 +164,18 @@ export default function ProfilePage() {
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     setUser(null);
+  };
+
+  const handleDeleteAccount = async () => {
+    if (!user) return;
+    setDeleting(true);
+    const { data: { session } } = await supabase.auth.getSession();
+    await fetch("/api/delete-account", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${session?.access_token}` },
+    });
+    await supabase.auth.signOut();
+    router.push("/");
   };
 
   if (loading) {
@@ -384,10 +398,48 @@ export default function ProfilePage() {
             {/* Sign out */}
             <button
               onClick={handleSignOut}
-              className="w-full bg-white border border-red-100 text-red-500 font-bold py-4 rounded-2xl hover:bg-red-50 transition-colors"
+              className="w-full bg-white border border-red-100 text-red-500 font-bold py-4 rounded-2xl hover:bg-red-50 transition-colors mb-3"
             >
               {lang === "es" ? "Cerrar sesión" : "Sign out"}
             </button>
+
+            {/* Delete account */}
+            {!deleteConfirm ? (
+              <button
+                onClick={() => setDeleteConfirm(true)}
+                className="w-full text-gray-400 text-sm py-2 hover:text-red-400 transition-colors"
+              >
+                {lang === "es" ? "Eliminar cuenta" : "Delete account"}
+              </button>
+            ) : (
+              <div className="bg-red-50 border border-red-200 rounded-2xl p-5">
+                <p className="font-bold text-red-700 text-sm mb-1">
+                  {lang === "es" ? "¿Eliminar tu cuenta?" : "Delete your account?"}
+                </p>
+                <p className="text-red-500 text-xs mb-4">
+                  {lang === "es"
+                    ? "Se eliminarán todos tus datos de forma permanente. Esta acción no se puede deshacer."
+                    : "All your data will be permanently deleted. This cannot be undone."}
+                </p>
+                <div className="flex gap-3">
+                  <button
+                    onClick={() => setDeleteConfirm(false)}
+                    className="flex-1 bg-white border border-gray-200 text-gray-700 font-bold py-3 rounded-xl text-sm"
+                  >
+                    {lang === "es" ? "Cancelar" : "Cancel"}
+                  </button>
+                  <button
+                    onClick={handleDeleteAccount}
+                    disabled={deleting}
+                    className="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-xl text-sm disabled:opacity-60"
+                  >
+                    {deleting
+                      ? (lang === "es" ? "Eliminando..." : "Deleting...")
+                      : (lang === "es" ? "Sí, eliminar" : "Yes, delete")}
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Legal links */}
             <div className="flex items-center justify-center gap-4 mt-6 pb-2">
